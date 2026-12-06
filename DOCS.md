@@ -4,6 +4,12 @@ DSDB is a simple key-value database API for storing, retrieving, listing, and de
 
 All endpoints use the `/v1` prefix.
 
+## Authentication
+
+DSDB has no built-in authentication or access control and is intended for small personal projects. Databases are created implicitly: every database name is already available, so no initialization is required.
+
+For lightweight access control, you can use an unpredictable database name, such as a SHA-256 hash. Treat this name as a secret: anyone who discovers it can read, create, modify, and delete its records. Never expose it to clients or include it in publicly accessible code.
+
 ## Limits
 
 - Database names: 64 characters maximum.
@@ -22,13 +28,11 @@ Returns all record keys in a database.
 **Response:** `200 OK`
 
 ```json
-{
-  "records": [
-    "user:001",
-    "user:002",
-    "blog-post:abc"
-  ]
-}
+[
+  "user:001",
+  "user:002",
+  "blog-post:abc"
+]
 ```
 
 ### 2. Create or Update a Record

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "../database";
 import { records } from "../database/schema";
 
@@ -8,7 +8,7 @@ import { records } from "../database/schema";
 export const selectRecords = async (database: string) => {
   const items = await db.select({
     key: records.key
-  }).from(records).where(eq(records.database, database));
+  }).from(records).where(eq(records.database, database)).orderBy(desc(records.createdAt));
   return items.map(i => i.key);
 };
 

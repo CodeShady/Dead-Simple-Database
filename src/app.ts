@@ -1,9 +1,12 @@
 import express, { Application, Request, Response } from 'express';
 import { deleteRecord, insertRecord, selectRecord, selectRecords } from './repos/database.repo';
 import path from "path";
+import cors from "cors";
 
 const app: Application = express();
 const port = process.env.APP_PORT || 3000;
+
+app.use(cors());
 
 // Documentation
 app.get("/docs", (req: Request, res: Response) => {
