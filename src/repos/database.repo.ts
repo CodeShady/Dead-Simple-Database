@@ -7,7 +7,7 @@ import { records } from "../database/schema";
  */
 export const selectRecords = async (database: string) => {
   const items = await db.select({
-    key: records.key,
+    key: records.key
   }).from(records).where(eq(records.database, database));
   return items.map(i => i.key);
 };
@@ -28,6 +28,7 @@ export const insertRecord = async (database: string, key: string, contentType: s
     set: {
       value,
       contentType,
+      updatedAt: new Date(Date.now())
     }
   });
 };
@@ -41,4 +42,14 @@ export const selectRecord = async (database: string, key: string) => {
     eq(records.key, key),
   ));
   return record;
+};
+
+/**
+ * Delete a record from the database
+ */
+export const deleteRecord = async (database: string, key: string) => {
+  await db.delete(records).where(and(
+    eq(records.database, database),
+    eq(records.key, key),
+  ));
 };

@@ -1,9 +1,9 @@
-import { text, bytea, timestamp, primaryKey, unique } from "drizzle-orm/pg-core";
+import { varchar, text, bytea, timestamp, primaryKey, unique, integer } from "drizzle-orm/pg-core";
 import { pgTable } from "drizzle-orm/pg-core";
 
 export const records = pgTable("records", {
-  database: text("database").notNull(),
-  key: text("key").notNull(),
+  database: varchar("database", { length: 64 }).notNull(),
+  key: varchar("key", { length: 32 }).notNull(),
   value: bytea("value").notNull(),
   contentType: text("content-type").notNull(),
   createdAt: timestamp().defaultNow().notNull(),
