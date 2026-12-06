@@ -2,14 +2,18 @@ import express, { Application, Request, Response } from 'express';
 import { deleteRecord, insertRecord, selectRecord, selectRecords } from './repos/database.repo';
 import path from "path";
 import cors from "cors";
+import morgan from "morgan";
+import { LOGO, VERSION } from './constants';
 
 const app: Application = express();
-const port = process.env.APP_PORT || 3000;
+const port = Number(process.env.APP_PORT) || 3000;
+const host = process.env.APP_HOST || "127.0.0.1";
 
 app.use(cors());
+app.use(morgan("combined"));
 
 // Documentation
-app.get("/docs", (req: Request, res: Response) => {
+app.get(["/docs", "/llms.txt", "/AGENTS.md", "/SKILL.md"], (req: Request, res: Response) => {
   return res.type("text/markdown").sendFile(path.join(process.cwd(), "DOCS.md"));
 });
 
@@ -93,6 +97,7 @@ app.delete("/v1/:db/:key", async (req: Request<{ db?: string; key?: string }>, r
 });
 
 // Start server
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.listen(port, host, () => {
+  console.log(LOGO + ` v${VERSION}`);
+  console.log(`Server is running at http://${host}:${port}`);
 });
