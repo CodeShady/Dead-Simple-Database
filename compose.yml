@@ -1,15 +1,30 @@
 services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      APP_PORT: 3000
+      APP_HOST: 0.0.0.0
+      DATABASE_URL: postgresql://dsdbpostgres:changeme@db:5432/dsdb_db
+    depends_on:
+      db:
+        condition: service_healthy
+  
   db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: sup3rs3cr3tp@ssw0rd
-      POSTGRES_DB: app_db
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: dsdbpostgres
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: dsdb_db
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+     test: ["CMD-SHELL", "pg_isready -U dsdbpostgres -d dsdb_db"]
+     interval: 5s
+     timeout: 5s
+     retries: 5
 
 volumes:
   pgdata:

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsx watch src/app.ts",
     "build": "tsc",
-    "start": "node dist/app.js"
+    "start": "node dist/app.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "keywords": [],
   "dependencies": {
@@ -15,11 +17,13 @@
     "drizzle-orm": "^1.0.0-beta.22",
     "express": "^5.3.0",
     "mongoose": "^9.13.2",
+    "morgan": "^1.12.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-beta.22",
